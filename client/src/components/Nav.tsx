@@ -21,11 +21,33 @@ export function Nav() {
           </div>
 
           <div className="dropdown">
-            <a className="drop-header" href="#features">Features</a>
+            <a className="drop-header" href="#plan">Plan</a>
             <div className="dropdown-menu">
-              <a href="#features-plan" onClick={handleDropdownLinkClick}>Plan</a>
-              <a href="#features-explore" onClick={handleDropdownLinkClick}>Explore</a>
-              <a href="#features-learn" onClick={handleDropdownLinkClick}>Learn</a>
+              <a href="#features-product" onClick={handleDropdownLinkClick}>Products</a>
+              <a href="#features-attribute" onClick={handleDropdownLinkClick}>Attributes</a>
+              <a href="#features-component" onClick={handleDropdownLinkClick}>Components</a>
+              <a href="#features-capability" onClick={handleDropdownLinkClick}>Capabilities</a>
+              <a href="#features-risk" onClick={handleDropdownLinkClick}>Risks</a>
+              <a href="#features-mission" onClick={handleDropdownLinkClick}>Missions</a>
+            </div>
+          </div>
+
+          <div className="dropdown">
+            <a className="drop-header" href="#plan">Explore</a>
+            <div className="dropdown-menu">
+              <a href="#features-product" onClick={handleDropdownLinkClick}>Products</a>
+              <a href="#features-cycle" onClick={handleDropdownLinkClick}>Cycles</a>
+              <a href="#features-mission" onClick={handleDropdownLinkClick}>Missions</a>
+              <a href="#features-charter" onClick={handleDropdownLinkClick}>Charters</a>
+              <a href="#features-session" onClick={handleDropdownLinkClick}>Sessions</a>
+              <a href="#features-debrief" onClick={handleDropdownLinkClick}>Debriefs</a>
+            </div>
+          </div>
+
+          <div className="dropdown">
+            <a className="drop-header" href="#plan">Analyze</a>
+            <div className="dropdown-menu">
+    
             </div>
           </div>
 

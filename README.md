@@ -1,28 +1,31 @@
-# Full-Stack React + Node.js + MySQL Application
+# Project Ashlar - 
 
 A modern full-stack web application featuring:
 - **Frontend**: React with TypeScript and Vite
 - **Backend**: Node.js Express server with TypeScript
-- **Database**: MySQL for data persistence
-- **Development**: Hot reload and concurrent development server
+- **Database**: MySQL for product persistence
+- **Development**: Hot reload and concurrent app startup
 
 ## Project Structure
 
 ```
 ├── client/              # React frontend
+│   ├── public/
 │   ├── src/
 │   │   ├── App.tsx
 │   │   ├── main.tsx
-│   │   └── index.css
-│   ├── public/
-│   ├── vite.config.ts
-│   └── package.json
+│   │   ├── index.css
+│   │   └── components/
+│   ├── package.json
+│   ├── tsconfig.json
+│   └── vite.config.ts
 ├── server/              # Node.js Express backend
 │   ├── src/
 │   │   ├── server.ts
-│   │   └── db.ts
-│   ├── tsconfig.json
-│   └── package.json
+│   │   ├── db.ts
+│   │   └── init-db.ts
+│   ├── package.json
+│   └── tsconfig.json
 └── package.json         # Root monorepo config
 ```
 
@@ -55,10 +58,8 @@ CREATE DATABASE ashlar_db;
 
 ### Environment Variables
 
-Update `.env` files in both `client/` and `server/` directories:
-
-**server/.env**:
-```
+Create or update `server/.env` with your database connection settings:
+```env
 DB_HOST=localhost
 DB_USER=root
 DB_PASSWORD=your_password
@@ -67,14 +68,11 @@ DB_PORT=3306
 PORT=3000
 ```
 
-**client/.env**:
-```
-REACT_APP_API_URL=http://localhost:3000/api
-```
+> The frontend currently uses the API base URL `http://localhost:3000/api` in `client/src/App.tsx`.
 
 ## Development
 
-Run both frontend and backend simultaneously:
+Run both frontend and backend together:
 ```bash
 npm run dev
 ```
@@ -82,27 +80,42 @@ npm run dev
 Or run them separately:
 ```bash
 npm run client      # React dev server on http://localhost:5173
-npm run server      # Express server on http://localhost:3000
+npm run server      # Express backend on http://localhost:3000
 ```
 
-## Building
+## Backend Tasks
 
-Build both applications:
+- `npm run server` - Start the Express backend with `tsx watch src/server.ts`
+- `npm run build` - Compile the frontend and backend
+- `npm run install:all` - Install dependencies for root, client, and server
+
+## Database Initialization
+
+Initialize the database and ensure the `products` table exists:
 ```bash
-npm run build
+npm --prefix server run init-db
 ```
 
-## API Endpoints
+## Available API Endpoints
 
-- `GET /api/health` - Health check endpoint
-- `GET /api/data` - Example data endpoint
+- `GET /api/health` - Server health status
+- `GET /api/data` - Example endpoint returning connection status
+- `GET /api/products` - Fetch all products from MySQL
+- `POST /api/products` - Create a new product record
+
+## Frontend Features
+
+- Home page with hero and feature sections
+- Planning page with product creation modal
+- Product list page showing products stored in MySQL
+- Client-side form validation for product creation
 
 ## Technologies
 
 - **Frontend**: React 18, TypeScript, Vite
 - **Backend**: Express, TypeScript, Node.js
 - **Database**: MySQL 8.0
-- **Tools**: npm workspaces, Concurrently
+- **Tools**: npm workspaces, Concurrently, tsx
 
 ## License
 
