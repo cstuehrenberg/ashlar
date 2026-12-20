@@ -26,7 +26,9 @@
     "start": "tsx watch src/server.ts",
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
+    "test": "tsx --test src/dao/product-dao.test.ts",
     "init-db": "tsx src/init-db.ts",
+    "teardown-db": "tsx src/teardown-db.ts",
     "lint": "eslint src"
   }
 }

@@ -11,7 +11,14 @@
     "dev": "concurrently \"npm run client\" \"npm run server\"",
     "client": "npm --prefix client start",
     "server": "npm --prefix server start",
-    "build": "npm --prefix client run build && npm --prefix server run build",
+    "build": "node scripts/build.mjs build",
+    "seed": "node scripts/build.mjs seed",
+    "stop": "node scripts/build.mjs stop",
+    "remove": "node scripts/build.mjs remove",
+    "deploy:full": "node scripts/build.mjs deploy-full",
+    "deploy:lite": "node scripts/build.mjs deploy-lite",
+    "deploy:db": "node scripts/build.mjs deploy-db",
+    "deploy:web": "node scripts/build.mjs deploy-web",
     "install:all": "npm install && npm --prefix client install && npm --prefix server install"
   },
   "devDependencies": {
